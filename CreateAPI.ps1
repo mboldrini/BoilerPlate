@@ -65,6 +65,76 @@ if ($projectType -eq "1") {
     dotnet add "$projectName.Application\$projectName.Application.csproj" reference "$projectName.Domain\$projectName.Domain.csproj"
     dotnet add "$projectName.Infrastructure\$projectName.Infrastructure.csproj" reference "$projectName.Domain\$projectName.Domain.csproj"
     dotnet add "$projectName.Api\$projectName.Api.csproj" reference "$projectName.Application\$projectName.Application.csproj"
+
+ # =======================
+    # Estrutura DDD – PASTAS + PLACEHOLDERS
+    # =======================
+
+    # -------- Domain --------
+    $domainPath = Join-Path $root "$projectName.Domain"
+    $domainFolders = @(
+        "Entities",
+        "ValueObjects",
+        "Aggregates",
+        "Interfaces",
+        "Events",
+        "Specifications"
+    )
+
+    foreach ($f in $domainFolders) {
+        $fullPath = Join-Path $domainPath $f
+        New-Item -Path $fullPath -ItemType Directory -Force | Out-Null
+
+@"
+namespace $projectName.Domain.$f;
+
+public class Placeholder { }
+"@ | Set-Content "$fullPath\Placeholder.cs"
+    }
+
+    # -------- Application --------
+    $appPath = Join-Path $root "$projectName.Application"
+    $appFolders = @(
+        "Services",
+        "DTOs",
+        "Interfaces",
+        "Commands",
+        "Queries",
+        "Mappers"
+    )
+
+    foreach ($f in $appFolders) {
+        $fullPath = Join-Path $appPath $f
+        New-Item -Path $fullPath -ItemType Directory -Force | Out-Null
+
+@"
+namespace $projectName.Application.$f;
+
+public class Placeholder { }
+"@ | Set-Content "$fullPath\Placeholder.cs"
+    }
+
+    # -------- Infrastructure --------
+    $infraPath = Join-Path $root "$projectName.Infrastructure"
+    $infraFolders = @(
+        "Persistence",
+        "Persistence\Mappings",
+        "Persistence\Migrations",
+        "Repositories",
+        "Configurations"
+    )
+
+    foreach ($f in $infraFolders) {
+        $fullPath = Join-Path $infraPath $f
+        New-Item -Path $fullPath -ItemType Directory -Force | Out-Null
+
+@"
+namespace $projectName.Infrastructure.$($f -replace '\\','.');
+
+public class Placeholder { }
+"@ | Set-Content "$fullPath\Placeholder.cs"
+    }
+
 }
 
 # ============================================================
